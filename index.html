@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#1e1e1e">
+  <meta name="description" content="Luxprint — дизайн, печать и рекламные конструкции. Астрахань.">
+  <title>Luxprint — рекламное агентство · тестовый лендинг</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="logo" href="#about" aria-label="Luxprint, на главную">LUX<span>PRINT</span></a>
+      <nav class="primary-nav" aria-label="Навигация">
+        <a href="#about">Об агентстве</a>
+        <a href="#services">Услуги</a>
+        <a href="#calculator">Калькулятор</a>
+        <a href="#portfolio">Портфолио</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <a class="button button-lime nav-cta" href="https://max.ru/u/f9LHodD0cOITuZbrLEgN24Esqcabh3P4DewX4a-rtk819z3TTEFjMK3a4NU" target="_blank" rel="noopener noreferrer">Обсудить проект ↗</a>
+      <button type="button" class="mobile-menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-controls="mobileNav" aria-expanded="false">☰</button>
+    </div>
+    <nav id="mobileNav" class="mobile-nav" aria-label="Мобильная навигация" hidden>
+      <a href="#about">Об агентстве</a><a href="#services">Услуги</a><a href="#calculator">Калькулятор</a><a href="#portfolio">Портфолио</a><a href="#contacts">Контакты</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="about" class="hero">
+      <div class="container">
+        <p class="eyebrow hero-eyebrow">LUXPRINT &nbsp;/&nbsp; ДИЗАЙН &nbsp;/&nbsp; ПЕЧАТЬ &nbsp;/&nbsp; РЕКЛАМНЫЕ КОНСТРУКЦИИ</p>
+        <h1>От идеи — к печати.<br>От бренда — к впечатлению.</h1>
+        <div class="hero-offer">
+          <div>
+            <p>Создаём фирменный стиль и воплощаем его в материалах.<br>От визитки и принта на ткани до баннера и объёмных букв.</p>
+            <div class="button-row">
+              <a class="button button-lime" href="#calculator">Рассчитать стоимость ↗</a>
+              <a class="button button-outline" href="#portfolio">Смотреть работы ↓</a>
+            </div>
+          </div>
+          <div class="hero-aside"><strong>Ваш бренд.<br>В любом формате.</strong><span>Дизайн, печать<br>и рекламные конструкции.</span></div>
+        </div>
+        <div class="about-line"><span class="eyebrow">01 / ОБ АГЕНТСТВЕ</span><p>Luxprint — рекламное агентство, которое помогает бизнесу быть заметным. Разрабатываем дизайн, печатаем на разных материалах, изготавливаем буквы и рекламные конструкции.</p></div>
+      </div>
+    </section>
+
+    <section id="services" class="section services-section">
+      <div class="container">
+        <p class="eyebrow">02 / УСЛУГИ</p>
+        <div class="split-heading"><h2>Всё, чтобы ваш бренд<br>стал заметнее.</h2><p>Шесть направлений — от разработки<br>дизайна до его воплощения в материалах.</p></div>
+        <div class="service-grid">
+          <a href="#calculator" class="service-item"><span class="service-top"><b>01</b><span>↗</span></span><h3>Дизайн и фирменный стиль</h3><p>Разработка дизайна и фирменного стиля.</p></a>
+          <a href="#calculator" class="service-item"><span class="service-top"><b>02</b><span>↗</span></span><h3>Широкоформатная печать</h3><p>Баннеры, плёнка, рекламные полотна.</p></a>
+          <a href="#calculator" class="service-item"><span class="service-top"><b>03</b><span>↗</span></span><h3>Полиграфия</h3><p>Визитки, листовки, буклеты, открытки, наклейки.</p></a>
+          <a href="#calculator" class="service-item"><span class="service-top"><b>04</b><span>↗</span></span><h3>Буквы и конструкции</h3><p>Изготовление букв, форм и рекламных конструкций.</p></a>
+          <a href="#calculator" class="service-item"><span class="service-top"><b>05</b><span>↗</span></span><h3>Печать на холстах</h3><p>Печать изображений на холстах.</p></a>
+          <a href="#calculator" class="service-item"><span class="service-top"><b>06</b><span>↗</span></span><h3>DTF-печать на текстиле</h3><p>Печать принтов на текстиле по технологии DTF.</p></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="calculator" class="section quote-section">
+      <div class="container">
+        <p class="eyebrow">03 / КАЛЬКУЛЯТОР</p>
+        <h2>Рассчитаем ваш заказ.</h2>
+        <p class="quote-lead">Выберите продукцию и укажите параметры. Передайте заявку менеджеру в MAX.</p>
+        <div class="quote-grid">
+          <form id="quoteForm" class="quote-form" novalidate>
+            <fieldset class="field-set"><legend>01 &nbsp; Что будем делать?</legend>
+              <div class="chips" id="categoryChips" role="group" aria-label="Направление услуги">
+                <button class="chip is-active" type="button" data-category="wide" aria-pressed="true">Широкоформатная печать</button>
+                <button class="chip" type="button" data-category="poly" aria-pressed="false">Полиграфия</button>
+                <button class="chip" type="button" data-category="design" aria-pressed="false">Дизайн</button>
+                <button class="chip" type="button" data-category="letters" aria-pressed="false">Буквы и конструкции</button>
+                <button class="chip" type="button" data-category="canvas" aria-pressed="false">Холсты</button>
+                <button class="chip" type="button" data-category="dtf" aria-pressed="false">DTF-печать</button>
+              </div>
+            </fieldset>
+            <fieldset class="field-set"><legend>02 &nbsp; Параметры печати</legend>
+              <label for="material">Продукция и материал</label>
+              <select id="material" name="material"></select>
+              <div class="dimension-fields">
+                <label>Ширина, м<input id="width" type="number" min="0.01" step="0.01" value="2" inputmode="decimal"></label>
+                <label>Высота, м<input id="height" type="number" min="0.01" step="0.01" value="1.5" inputmode="decimal"></label>
+                <label>Количество, шт.<input id="quantity" type="number" min="1" step="1" value="1" inputmode="numeric"></label>
+              </div>
+              <label for="finish">Обработка</label>
+              <select id="finish" name="finish"><option>Люверсы по периметру</option><option>Проклей краёв</option><option>Без дополнительной обработки</option><option>Обсудить с менеджером</option></select>
+              <label class="have-mockup"><input type="checkbox" id="hasArtwork" checked> Макет уже есть? Передам менеджеру в MAX.</label>
+            </fieldset>
+          </form>
+          <aside class="order-summary" aria-label="Ваша заявка">
+            <p class="eyebrow">ВАШ ЗАКАЗ</p>
+            <h3 id="orderTitle">Баннер · 3 м²</h3>
+            <p id="orderDescription">2 × 1,5 м · 1 шт.<br>Баннерная ткань<br>Люверсы по периметру</p>
+            <div class="summary-cost"><h4>Стоимость уточним</h4><p>Менеджер рассчитает заказ по вашим параметрам и согласует сроки.</p></div>
+            <label class="visually-hidden" for="customerName">Ваше имя</label>
+            <input type="text" id="customerName" placeholder="Ваше имя" autocomplete="name" maxlength="80">
+            <label class="visually-hidden" for="customerPhone">Телефон для связи</label>
+            <input type="tel" id="customerPhone" placeholder="Телефон для связи" autocomplete="tel" maxlength="30">
+            <button type="button" class="button button-lime submit-quote" id="sendQuote">Передать расчёт в MAX ↗</button>
+            <p class="summary-note" id="copyStatus" role="status" aria-live="polite">В чате можно передать макет и уточнить детали заказа.</p>
+            <p class="summary-privacy">Данные введены только в вашем браузере. После перехода в MAX вставьте скопированный текст сообщения.</p>
+          </aside>
+        </div>
+        <p class="quote-disclaimer">Тестовая форма заявки: автоматические цены пока не подключены. Окончательную стоимость подтверждает менеджер.</p>
+      </div>
+    </section>
+
+    <section id="portfolio" class="section portfolio-section">
+      <div class="container">
+        <p class="eyebrow">04 / ПОРТФОЛИО</p>
+        <div class="split-heading"><h2>От задачи — к воплощению.</h2><p>Примеры подачи проектов.<br>Демонстрационные концепции.</p></div>
+        <div class="portfolio-grid">
+          <article class="portfolio-piece"><div class="concept concept-coffee"><div class="concept-label"><span>КОФЕ И ПАУЗА</span><span>КОНЦЕПТ / 2026</span></div><strong>тише.</strong><div class="concept-bottom"><span>город подождёт.<br>кофе — нет.</span><small>с собой<br>или без спешки</small></div></div><div class="portfolio-caption"><h3>Тише — кофейня</h3><span>↗</span></div><p>Фирменный стиль · Полиграфия</p></article>
+          <article class="portfolio-piece"><div class="concept concept-studio"><div class="concept-label"><span>СТУДИЯ ДВИЖЕНИЯ</span><span>КОНЦЕПТ / 2026</span></div><strong>форма</strong><div class="concept-bottom"><span>движение<br>в твоём ритме.</span><small>начни<br>с малого</small></div></div><div class="portfolio-caption"><h3>Форма — студия движения</h3><span>↗</span></div><p>Дизайн · Рекламные материалы</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacts" class="section contact-section">
+      <div class="container">
+        <p class="eyebrow">05 / КОНТАКТЫ</p>
+        <div class="contact-grid">
+          <div><h2>Давайте начнём<br>с вашей задачи.</h2><p>Расскажите, что нужно напечатать или изготовить.<br>Поможем подобрать решение под вашу задачу.</p><a class="button button-lime" href="https://max.ru/u/f9LHodD0cOITuZbrLEgN24Esqcabh3P4DewX4a-rtk819z3TTEFjMK3a4NU" target="_blank" rel="noopener noreferrer">Написать в MAX ↗</a></div>
+          <div class="contact-info"><div><span>ПОЧТА</span><a href="mailto:office@luxprint.pro">office@luxprint.pro</a></div><div><span>ТЕЛЕФОН</span><a href="tel:+79272825147">+7 (927) 282-51-47</a></div><div><span>АДРЕС</span><p>Астрахань, ул. Челябинская, 1А</p></div><p class="contact-confirm">Контакты взяты из предыдущего макета ЛюксПринт — перед запуском проверьте актуальность.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="container footer-inner"><a class="logo logo-footer" href="#about">LUX<span>PRINT</span></a><span>Рекламное агентство</span><span class="footer-trailing">Тестовый прототип · © 2026</span></div></footer>
+</body>
+</html>
