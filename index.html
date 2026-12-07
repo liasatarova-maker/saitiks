@@ -8,7 +8,11 @@
   <meta name="description" content="Luxprint — дизайн, печать и рекламные конструкции. Астрахань.">
   <title>Luxprint — рекламное агентство · тестовый лендинг</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="calculator.css">
   <script src="app.js" defer></script>
+  <script src="calculator-data.js" defer></script>
+  <script src="calculator-core.js" defer></script>
+  <script src="calculator-ui.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -63,51 +67,72 @@
       </div>
     </section>
 
-    <section id="calculator" class="section quote-section">
+    <section id="calculator" class="section quote-section calculator-v2">
       <div class="container">
         <p class="eyebrow">03 / КАЛЬКУЛЯТОР</p>
         <h2>Рассчитаем ваш заказ.</h2>
-        <p class="quote-lead">Выберите продукцию и укажите параметры. Передайте заявку менеджеру в MAX.</p>
-        <div class="quote-grid">
-          <form id="quoteForm" class="quote-form" novalidate>
-            <fieldset class="field-set"><legend>01 &nbsp; Что будем делать?</legend>
-              <div class="chips" id="categoryChips" role="group" aria-label="Направление услуги">
-                <button class="chip is-active" type="button" data-category="wide" aria-pressed="true">Широкоформатная печать</button>
-                <button class="chip" type="button" data-category="poly" aria-pressed="false">Полиграфия</button>
-                <button class="chip" type="button" data-category="design" aria-pressed="false">Дизайн</button>
-                <button class="chip" type="button" data-category="letters" aria-pressed="false">Буквы и конструкции</button>
-                <button class="chip" type="button" data-category="canvas" aria-pressed="false">Холсты</button>
-                <button class="chip" type="button" data-category="dtf" aria-pressed="false">DTF-печать</button>
+        <p class="quote-lead">Параметры и цены — из рабочего калькулятора LuxPrint Workspace 2.1.14. Выберите изделие, посмотрите стоимость и отправьте расчёт менеджеру в MAX.</p>
+        <div class="quote-grid calc-layout">
+          <div class="calc-main" id="calcMain">
+            <section class="calc-panel" aria-labelledby="calcStep1">
+              <h3 id="calcStep1" class="calc-step">01 <span>Что будем делать?</span></h3>
+              <div id="calcCategories" class="chips calc-chips" role="group" aria-label="Направление продукции"></div>
+              <div class="calc-field calc-product-field">
+                <label for="calcProduct">Продукция</label>
+                <select id="calcProduct" aria-label="Выберите продукцию"></select>
               </div>
-            </fieldset>
-            <fieldset class="field-set"><legend>02 &nbsp; Параметры печати</legend>
-              <label for="material">Продукция и материал</label>
-              <select id="material" name="material"></select>
-              <div class="dimension-fields">
-                <label>Ширина, м<input id="width" type="number" min="0.01" step="0.01" value="2" inputmode="decimal"></label>
-                <label>Высота, м<input id="height" type="number" min="0.01" step="0.01" value="1.5" inputmode="decimal"></label>
-                <label>Количество, шт.<input id="quantity" type="number" min="1" step="1" value="1" inputmode="numeric"></label>
+            </section>
+            <section class="calc-panel" aria-labelledby="calcStep2">
+              <h3 id="calcStep2" class="calc-step">02 <span>Параметры изделия</span></h3>
+              <div id="calcFields" class="calc-fields"></div>
+            </section>
+            <section class="calc-panel" aria-labelledby="calcStep3">
+              <h3 id="calcStep3" class="calc-step">03 <span>Дополнительно</span></h3>
+              <div id="calcExtras" class="calc-extras">
+                <label class="calc-check"><input id="calcDesignEnabled" type="checkbox"><span>Добавить стоимость дизайна</span></label>
+                <div class="calc-field calc-design-wrap" id="calcDesignWrap" hidden>
+                  <label for="calcDesignPrice">Стоимость дизайна, ₽</label>
+                  <input id="calcDesignPrice" type="number" min="0" step="any" inputmode="decimal" value="0">
+                  <small>Укажите согласованную стоимость — в исходном калькуляторе она вводится вручную.</small>
+                </div>
+                <div class="calc-rush-wrap"><span class="calc-label">Срочность</span><div class="calc-switches" id="calcRush" role="group" aria-label="Наценка за срочность"><button type="button" class="calc-switch" data-rush="0">Обычно</button><button type="button" class="calc-switch" data-rush="0.5">+50%</button><button type="button" class="calc-switch" data-rush="1">+100%</button></div></div>
               </div>
-              <label for="finish">Обработка</label>
-              <select id="finish" name="finish"><option>Люверсы по периметру</option><option>Проклей краёв</option><option>Без дополнительной обработки</option><option>Обсудить с менеджером</option></select>
-              <label class="have-mockup"><input type="checkbox" id="hasArtwork" checked> Макет уже есть? Передам менеджеру в MAX.</label>
-            </fieldset>
-          </form>
-          <aside class="order-summary" aria-label="Ваша заявка">
-            <p class="eyebrow">ВАШ ЗАКАЗ</p>
-            <h3 id="orderTitle">Баннер · 3 м²</h3>
-            <p id="orderDescription">2 × 1,5 м · 1 шт.<br>Баннерная ткань<br>Люверсы по периметру</p>
-            <div class="summary-cost"><h4>Стоимость уточним</h4><p>Менеджер рассчитает заказ по вашим параметрам и согласует сроки.</p></div>
-            <label class="visually-hidden" for="customerName">Ваше имя</label>
-            <input type="text" id="customerName" placeholder="Ваше имя" autocomplete="name" maxlength="80">
-            <label class="visually-hidden" for="customerPhone">Телефон для связи</label>
-            <input type="tel" id="customerPhone" placeholder="Телефон для связи" autocomplete="tel" maxlength="30">
-            <button type="button" class="button button-lime submit-quote" id="sendQuote">Передать расчёт в MAX ↗</button>
-            <p class="summary-note" id="copyStatus" role="status" aria-live="polite">В чате можно передать макет и уточнить детали заказа.</p>
-            <p class="summary-privacy">Данные введены только в вашем браузере. После перехода в MAX вставьте скопированный текст сообщения.</p>
+              <label class="calc-check calc-artwork"><input id="calcArtwork" type="checkbox" checked><span>У меня уже есть макет</span></label>
+            </section>
+            <div class="calc-controls">
+              <button type="button" class="button button-lime" id="calcAddItem">+ Добавить товар в расчёт</button>
+              <button type="button" class="button button-outline" id="calcReset">Сбросить параметры</button>
+            </div>
+            <p id="calcFieldStatus" class="calc-form-status" role="status" aria-live="polite"></p>
+          </div>
+          <aside class="order-summary calc-summary" aria-label="Предварительный расчёт">
+            <p class="eyebrow">ВАШ РАСЧЁТ</p>
+            <h3 id="calcSummaryTitle">Выберите изделие</h3>
+            <p id="calcSummaryDetails" class="calc-summary-details"></p>
+            <div class="summary-cost calc-summary-cost">
+              <h4 id="calcCurrentPrice">—</h4>
+              <p id="calcPriceNote">Стоимость появится после выбора параметров.</p>
+            </div>
+            <div id="calcBreakdown" class="calc-breakdown" aria-label="Состав стоимости"></div>
+            <div class="calc-cart" id="calcCart">
+              <div class="calc-cart-heading"><strong>Товары в расчёте</strong><span id="calcCartCount">0</span></div>
+              <div id="calcCartItems" class="calc-cart-items"><p class="calc-empty">Позиции пока не добавлены.</p></div>
+              <div id="calcCartTotals" class="calc-cart-totals" hidden><span>Общая стоимость</span><strong id="calcCartTotal">0 ₽</strong></div>
+              <p id="calcCartUnknown" class="calc-cart-note" hidden>В расчёте есть позиции с ценой по запросу.</p>
+              <button type="button" class="calc-clear" id="calcClearCart" hidden>Очистить все товары</button>
+            </div>
+            <div class="calc-contact-fields">
+              <label class="visually-hidden" for="calcCustomerName">Ваше имя</label>
+              <input type="text" id="calcCustomerName" placeholder="Ваше имя" autocomplete="name" maxlength="80">
+              <label class="visually-hidden" for="calcCustomerPhone">Телефон для связи</label>
+              <input type="tel" id="calcCustomerPhone" placeholder="Телефон для связи" autocomplete="tel" maxlength="30">
+            </div>
+            <button type="button" class="button button-lime calc-send" id="calcSend">Скопировать заявку и открыть MAX ↗</button>
+            <p class="summary-note" id="calcCopyStatus" role="status" aria-live="polite">Если в расчёте несколько товаров, отправим все позиции. В MAX останется вставить скопированное сообщение.</p>
+            <p class="summary-privacy">Данные вводятся в вашем браузере. Автоматической отправки заказов нет; итоговую стоимость подтверждает менеджер.</p>
           </aside>
         </div>
-        <p class="quote-disclaimer">Тестовая форма заявки: автоматические цены пока не подключены. Окончательную стоимость подтверждает менеджер.</p>
+        <p class="quote-disclaimer">Расчёт предварительный, по розничным тарифам из предоставленного LuxPrint Workspace 2.1.14. Для дизайна и DTF-печати стоимость уточняется у менеджера.</p>
       </div>
     </section>
 
