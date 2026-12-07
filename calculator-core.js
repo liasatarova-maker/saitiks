@@ -37,7 +37,7 @@
     if(!qtyValid){error('Количество должно быть целым числом не меньше 1.');return result;}
     if(!p){
       result.priced=false;
-      result.title=state.productCode==='CONSULT_DTF'?'DTF-печать':'Дизайн и фирменный стиль';
+      result.title=state.productCode==='CONSULT_DTF'?'DTF-печать на текстиле':'Дизайн и фирменный стиль';
       result.details=[state.notes?.trim()||'Параметры уточняются с менеджером',`${qty} шт.`];
       return result;
     }
