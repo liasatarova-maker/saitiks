@@ -4,7 +4,7 @@ const data=sandbox.window.LuxPrintRetailCatalog, core=require('./calculator-core
 const run=(productCode,extras={})=>core.calculate(data,{productCode,qty:1,width:1,height:1,variant:data.products[productCode]?.variants?.[0]?.code,...extras});
 const prices=[
  ['banner',run('BANNER',{width:2,height:3,glue:true,eyelets:true,eyeletsQty:10}),3300],
- ['banner rush',run('BANNER',{width:2,height:3,glue:true,eyelets:true,eyeletsQty:10,rush:0.5,designEnabled:true,designPrice:500}),5700],
+ ['banner + design',run('BANNER',{width:2,height:3,glue:true,eyelets:true,eyeletsQty:10,designEnabled:true,designPrice:500}),3800],
  ['film + cutting',run('PLENKA_PRINT',{width:2,height:1.5,qty:2,cut:true,cutLength:5}),4100],
  ['canvas + packing',run('HOLST',{sizeIndex:0,qty:3,pack:true,packQty:2}),5550],
  ['sra3 A5',run('SRA3',{format:'A5',qty:200,print:'4+0'}),5000],
@@ -19,6 +19,7 @@ const prices=[
 ];
 for(const [label,res,expected] of prices){assert.equal(res.valid,true,label+' invalid');assert.ok(Math.abs(res.total-expected)<1e-7,`${label}: ${res.total}, expected ${expected}`);}
 assert.equal(core.sraLayout(65,90).count,18);
+assert.equal(run('BANNER',{width:2,height:3,glue:true,eyelets:true,eyeletsQty:10,rush:1}).total,3300,'legacy rush fields must not change pricing');
 assert.equal(run('PLENKA_PLOTTER',{width:1.5,height:2}).valid,false);
 assert.equal(run('SRA3',{format:'custom',width:1,height:1}).valid,false);
 assert.equal(core.calculate(data,{productCode:'CONSULT_DTF',qty:1}).priced,false);

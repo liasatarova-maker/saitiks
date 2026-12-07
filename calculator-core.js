@@ -107,13 +107,6 @@
     }
     // Source finish() automatically adds area + perimeter for all non-SRA3 area goods.
     if(result.area!==undefined)result.details.push(`Площадь: ${metric(result.area)} м² · Периметр: ${metric(result.perimeter)} м`);
-    const rush=number(state.rush);
-    if(rush===0.5||rush===1){
-      const surcharge=result.total*rush;
-      result.total+=surcharge;
-      item('Срочность',money(surcharge),surcharge);
-      result.details.push(`Срочность +${rush*100}%`);
-    }
     return result;
   }
   return {calculate,sraLayout,formats,number,money,fixed,metric,getProduct};

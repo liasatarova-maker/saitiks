@@ -37,7 +37,7 @@
   function defaultState(code){
     const p=catalog.products[code];
     if(!p)return {productCode:code,qty:1,notes:'',artwork:true};
-    const s={productCode:code,qty:1,rush:0,unit:'mm',designEnabled:false,designPrice:0,artwork:true};
+    const s={productCode:code,qty:1,unit:'mm',designEnabled:false,designPrice:0,artwork:true};
     if(code==='HOLST')return {...s,sizeIndex:0,pack:false,packQty:1};
     if(code==='SRA3')return {...s,variant:p.variants[0].code,print:'4+0',format:'A5',width:0.1,height:0.15};
     if(code==='BANNER')return {...s,variant:p.variants[0].code,width:2,height:3,glue:false,eyelets:false,eyeletsQty:0};
@@ -45,7 +45,9 @@
   }
   function getState(code){
     const s=drafts[code];
-    return {...defaultState(code),...(s&&typeof s==='object'?s:{})};
+    const merged={...defaultState(code),...(s&&typeof s==='object'?s:{})};
+    delete merged.rush; // Ignore any urgency value persisted by previous test builds.
+    return merged;
   }
   function currentProduct(){return catalog.products[productCode]||null}
   function selectCategory(next){
@@ -102,10 +104,6 @@
     $('calcDesignEnabled').checked=!!state.designEnabled;
     $('calcDesignWrap').hidden=!state.designEnabled;
     $('calcDesignPrice').value=state.designPrice??0;
-    document.querySelectorAll('#calcRush [data-rush]').forEach(b=>{
-      const active=number(b.dataset.rush)===number(state.rush);
-      b.classList.toggle('is-active',active);b.setAttribute('aria-pressed',String(active));
-    });
     $('calcArtwork').checked=state.artwork!==false;
   }
   function renderAll(){renderCategories();renderFields();renderExtras();refresh();}
@@ -206,7 +204,6 @@
   });
   $('calcDesignEnabled').addEventListener('change',e=>{state.designEnabled=e.target.checked;renderExtras();refresh()});
   $('calcDesignPrice').addEventListener('input',e=>{state.designPrice=e.target.value;refresh()});
-  $('calcRush').addEventListener('click',e=>{const b=e.target.closest('[data-rush]');if(b){state.rush=number(b.dataset.rush);renderExtras();refresh()}});
   $('calcArtwork').addEventListener('change',e=>{state.artwork=e.target.checked;refresh()});
   $('calcReset').addEventListener('click',()=>{state=defaultState(productCode);renderAll();$('calcFieldStatus').textContent='Параметры сброшены.'});
   $('calcAddItem').addEventListener('click',addCurrent);

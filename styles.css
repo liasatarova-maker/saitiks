@@ -5,7 +5,7 @@ box-sizing:border-box}
 html{
 scroll-behavior:smooth}
 body{
-margin:0;background:var(--paper);color:var(--ink);font-family:Inter,Onest,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+margin:0;background:var(--paper);color:var(--ink);font-family:'Inter',Arial,sans-serif;-webkit-font-smoothing:antialiased}
 button,input,select{
 font:inherit}
 button,a{
