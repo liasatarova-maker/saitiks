@@ -4,10 +4,10 @@
   const $=id=>document.getElementById(id);
   if(!$('wizardQuestion'))return;
   const MAX_URL='https://max.ru/u/f9LHodD0cOITuZbrLEgN24Esqcabh3P4DewX4a-rtk819z3TTEFjMK3a4NU';
-  const groups=[{"name":"Широкоформатная печать","items":["Баннер","Самоклеящаяся плёнка","Плакат","Сатиновая бумага","Другая широкоформатная печать"]},{"name":"Полиграфия","items":["Визитки","Листовки","Буклеты","Открытки","Наклейки","Другая полиграфия"]},{"name":"Дизайн","items":["Дизайн макета","Фирменный стиль"]},{"name":"Плоттерная резка","items":["Плоттерная резка"]},{"name":"Буквы и конструкции","items":["Буквы из ПВХ","Буквы из акрила","Буквы из ПЭТ","Формы из ПВХ","Формы из ПЭТ","Формы из ХДФ","Формы из полистирола","Объёмные буквы","Световые буквы"]},{"name":"Холсты","items":["Холст на подрамнике","Печать на холсте в рулоне"]},{"name":"DTF-печать","items":["DTF-печать на ткани"]},{"name":"Сувенирная продукция","items":["Сувенирная продукция","Нужна консультация","Другое изделие"]}];
-  const placesEligible=new Set(['Баннер','Самоклеящаяся плёнка','Другая широкоформатная печать','Буквы из ПВХ','Буквы из акрила','Буквы из ПЭТ','Формы из ПВХ','Формы из ПЭТ','Формы из ХДФ','Формы из полистирола','Объёмные буквы','Световые буквы']);
+  const groups=[{"name":"Широкоформатная печать","items":["Баннерная ткань","Самоклеящаяся плёнка","Сатиновая бумага","Другое"]},{"name":"Полиграфия","items":["Визитки","Листовки","Буклеты","Открытки","Наклейки","Другая полиграфия"]},{"name":"Дизайн","items":["Дизайн макета","Фирменный стиль"]},{"name":"Плоттерная резка","items":["Резка по виниловой плёнке","Резка по металлизированной плёнке"]},{"name":"Буквы и конструкции","items":["Буквы из твёрдого материала","Формы из твёрдого материала","Объёмные буквы","Световые буквы"]},{"name":"Холсты","items":["Холст на подрамнике","Холст без подрамника"]},{"name":"DTF-печать","items":["DTF-печать на ткани"]},{"name":"Сувенирная продукция","items":["Сувенирная продукция","Нужна консультация","Другое изделие"]}];
+  const placesEligible=new Set(["Баннерная ткань","Самоклеящаяся плёнка","Другое","Буквы из твёрдого материала","Формы из твёрдого материала","Объёмные буквы","Световые буквы"]);
   const formats={'А6':['105','148'],'А5':['148','210'],'А4':['210','297'],'А3':['297','420'],'90 × 50':['90','50']};
-  const empty=()=>({product:'Баннер',width:'',height:'',unit:'см',format:'',qty:'1',unknownSize:false,location:'',work:[],design:'',notes:''});
+  const empty=()=>({product:'Баннерная ткань',width:'',height:'',unit:'см',format:'',qty:'1',unknownSize:false,location:'',work:[],design:'',notes:''});
   let draft=empty(),cart=[],step=0,chosenGroup=0,contactName='',contactPhone='';
   const labels={product:'Продукция',size:'Размер',qty:'Тираж',location:'Размещение',work:'Дополнительные работы',design:'Дизайн',notes:'Комментарий'};
   const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -18,7 +18,8 @@
   function productHtml(){
   const categoryButtons=groups.map((g,i)=>`<button type="button" class="wizard-category-button" data-group="${i}" aria-pressed="${chosenGroup===i}">${escapeHtml(g.name)}</button>`).join('');
   const items=groups[chosenGroup].items;
-  const productButtons=items.map(item=>`<button type="button" class="wizard-product-option" data-product="${escapeHtml(item)}" aria-pressed="${draft.product===item}"><span class="wizard-product-mark" aria-hidden="true">${draft.product===item?'●':'○'}</span><span>${escapeHtml(item)}</span></button>`).join('');
+  const productDescriptions={'Буквы из твёрдого материала':'Акрил, ПВХ, полистирол, ХДФ','Формы из твёрдого материала':'Акрил, ПВХ, полистирол, ХДФ'};
+  const productButtons=items.map(item=>`<button type="button" class="wizard-product-option" data-product="${escapeHtml(item)}" aria-pressed="${draft.product===item}"><span class="wizard-product-mark" aria-hidden="true">${draft.product===item?'●':'○'}</span><span class="wizard-product-text"><span class="wizard-product-name">${escapeHtml(item)}</span>${productDescriptions[item]?`<small class="wizard-product-description">${escapeHtml(productDescriptions[item])}</small>`:''}</span></button>`).join('');
   return `<div class="wizard-category-area"><span class="wizard-field-title">Категория</span><div class="wizard-category-buttons">${categoryButtons}</div></div><div class="wizard-product-area"><span class="wizard-field-title">Изделие</span><div class="wizard-products">${productButtons}</div></div>`;
 }
   function sizeHtml(){

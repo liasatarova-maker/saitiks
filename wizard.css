@@ -82,3 +82,11 @@
 @media(max-width:1100px){.wizard-layout{grid-template-columns:minmax(0,1fr) 350px;gap:18px}.wizard-main{padding:24px}.wizard-summary{padding:24px}.wizard-category-buttons{gap:7px}.wizard-category-button{font-size:12px;padding:8px}}
 @media(max-width:850px){.wizard-layout{grid-template-columns:minmax(0,1fr)}.wizard-main,.wizard-summary{min-height:0}.wizard-summary{position:static}.wizard-section{padding:42px 0}}
 @media(max-width:620px){.wizard-section{padding:34px 0}.wizard-section h2{font-size:31px;margin:17px 0 9px}.wizard-lead{font-size:13px;margin-bottom:22px}.wizard-main{padding:17px}.wizard-steps{gap:6px}.wizard-step{font-size:10px;line-height:14px}.wizard-step-line{height:3px}.wizard-divider{margin:16px 0}.wizard-heading h3{font-size:24px}.wizard-heading>p:last-child{font-size:13px}.wizard-category-buttons{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.wizard-category-button{height:45px;padding:9px;font-size:12px}.wizard-products{grid-template-columns:1fr;gap:8px}.wizard-product-option{min-height:44px;padding:10px;font-size:13px}.wizard-fields,.wizard-fieldgrid,.wizard-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.wizard-option{font-size:12px;padding:9px}.wizard-work-options{grid-template-columns:1fr}.wizard-summary{padding:22px}.wizard-summary h3{font-size:30px}.wizard-actions>span{display:none}.wizard-actions .button{font-size:12px;padding:10px}.wizard-field input,.wizard-field select{font-size:16px}}
+
+/* Product choices: uniform compact frames, including long labels and canvases. */
+.wizard-products{grid-auto-rows:54px;align-items:stretch}
+.wizard-product-option{height:54px;min-height:0;max-height:54px;min-width:0;overflow:hidden;padding:7px 11px;gap:9px}
+.wizard-product-text{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:2px;overflow:hidden}
+.wizard-product-name{font-size:13px;font-weight:600;line-height:1.2;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.wizard-product-description{font-size:10px;font-weight:400;line-height:1.2;color:#64645c;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:620px){.wizard-products{grid-auto-rows:54px}.wizard-product-option{height:54px;min-height:0;max-height:54px}.wizard-product-name{font-size:13px}}
