@@ -7,8 +7,13 @@
   <meta name="theme-color" content="#1e1e1e">
   <meta name="description" content="Luxprint — дизайн, печать и рекламные конструкции. Астрахань.">
   <title>Luxprint — рекламное агентство · тестовый лендинг</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="wizard.css">
   <script src="app.js" defer></script>
+  <script src="wizard.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -17,7 +22,7 @@
       <nav class="primary-nav" aria-label="Навигация">
         <a href="#about">Об агентстве</a>
         <a href="#services">Услуги</a>
-        <a href="#calculator">Калькулятор</a>
+        <a href="#calculator">Оформить заявку</a>
         <a href="#portfolio">Портфолио</a>
         <a href="#contacts">Контакты</a>
       </nav>
@@ -25,7 +30,7 @@
       <button type="button" class="mobile-menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-controls="mobileNav" aria-expanded="false">☰</button>
     </div>
     <nav id="mobileNav" class="mobile-nav" aria-label="Мобильная навигация" hidden>
-      <a href="#about">Об агентстве</a><a href="#services">Услуги</a><a href="#calculator">Калькулятор</a><a href="#portfolio">Портфолио</a><a href="#contacts">Контакты</a>
+      <a href="#about">Об агентстве</a><a href="#services">Услуги</a><a href="#calculator">Оформить заявку</a><a href="#portfolio">Портфолио</a><a href="#contacts">Контакты</a>
     </nav>
   </header>
 
@@ -38,7 +43,7 @@
           <div>
             <p>Создаём фирменный стиль и воплощаем его в материалах.<br>От визитки и принта на ткани до баннера и объёмных букв.</p>
             <div class="button-row">
-              <a class="button button-lime" href="#calculator">Рассчитать стоимость ↗</a>
+              <a class="button button-lime" href="#calculator">Оформить заявку ↗</a>
               <a class="button button-outline" href="#portfolio">Смотреть работы ↓</a>
             </div>
           </div>
@@ -63,51 +68,31 @@
       </div>
     </section>
 
-    <section id="calculator" class="section quote-section">
+    <section id="calculator" class="section wizard-section" aria-labelledby="wizardTitle">
       <div class="container">
-        <p class="eyebrow">03 / КАЛЬКУЛЯТОР</p>
-        <h2>Рассчитаем ваш заказ.</h2>
-        <p class="quote-lead">Выберите продукцию и укажите параметры. Передайте заявку менеджеру в MAX.</p>
-        <div class="quote-grid">
-          <form id="quoteForm" class="quote-form" novalidate>
-            <fieldset class="field-set"><legend>01 &nbsp; Что будем делать?</legend>
-              <div class="chips" id="categoryChips" role="group" aria-label="Направление услуги">
-                <button class="chip is-active" type="button" data-category="wide" aria-pressed="true">Широкоформатная печать</button>
-                <button class="chip" type="button" data-category="poly" aria-pressed="false">Полиграфия</button>
-                <button class="chip" type="button" data-category="design" aria-pressed="false">Дизайн</button>
-                <button class="chip" type="button" data-category="letters" aria-pressed="false">Буквы и конструкции</button>
-                <button class="chip" type="button" data-category="canvas" aria-pressed="false">Холсты</button>
-                <button class="chip" type="button" data-category="dtf" aria-pressed="false">DTF-печать</button>
-              </div>
-            </fieldset>
-            <fieldset class="field-set"><legend>02 &nbsp; Параметры печати</legend>
-              <label for="material">Продукция и материал</label>
-              <select id="material" name="material"></select>
-              <div class="dimension-fields">
-                <label>Ширина, м<input id="width" type="number" min="0.01" step="0.01" value="2" inputmode="decimal"></label>
-                <label>Высота, м<input id="height" type="number" min="0.01" step="0.01" value="1.5" inputmode="decimal"></label>
-                <label>Количество, шт.<input id="quantity" type="number" min="1" step="1" value="1" inputmode="numeric"></label>
-              </div>
-              <label for="finish">Обработка</label>
-              <select id="finish" name="finish"><option>Люверсы по периметру</option><option>Проклей краёв</option><option>Без дополнительной обработки</option><option>Обсудить с менеджером</option></select>
-              <label class="have-mockup"><input type="checkbox" id="hasArtwork" checked> Макет уже есть? Передам менеджеру в MAX.</label>
-            </fieldset>
-          </form>
-          <aside class="order-summary" aria-label="Ваша заявка">
-            <p class="eyebrow">ВАШ ЗАКАЗ</p>
-            <h3 id="orderTitle">Баннер · 3 м²</h3>
-            <p id="orderDescription">2 × 1,5 м · 1 шт.<br>Баннерная ткань<br>Люверсы по периметру</p>
-            <div class="summary-cost"><h4>Стоимость уточним</h4><p>Менеджер рассчитает заказ по вашим параметрам и согласует сроки.</p></div>
-            <label class="visually-hidden" for="customerName">Ваше имя</label>
-            <input type="text" id="customerName" placeholder="Ваше имя" autocomplete="name" maxlength="80">
-            <label class="visually-hidden" for="customerPhone">Телефон для связи</label>
-            <input type="tel" id="customerPhone" placeholder="Телефон для связи" autocomplete="tel" maxlength="30">
-            <button type="button" class="button button-lime submit-quote" id="sendQuote">Передать расчёт в MAX ↗</button>
-            <p class="summary-note" id="copyStatus" role="status" aria-live="polite">В чате можно передать макет и уточнить детали заказа.</p>
-            <p class="summary-privacy">Данные введены только в вашем браузере. После перехода в MAX вставьте скопированный текст сообщения.</p>
+        <p class="eyebrow">03 / ОФОРМИТЬ ЗАЯВКУ</p>
+        <h2 id="wizardTitle">Расскажите, что хотите изготовить.</h2>
+        <p class="wizard-lead">Ответьте на несколько простых вопросов — и мы подготовим заявку для менеджера. Никаких сложных расчётов.</p>
+        <div class="wizard-layout">
+          <div class="wizard-main">
+            <div class="wizard-topline"><span id="wizardStepCount">ШАГ 1 ИЗ 6</span><span id="wizardProgressLabel">Выбор продукции</span></div>
+            <div class="wizard-progress" role="progressbar" aria-label="Прогресс заявки" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1" id="wizardProgress"><span id="wizardProgressFill"></span></div>
+            <div id="wizardQuestion" class="wizard-question" aria-live="polite"></div>
+            <p class="wizard-error" role="alert" id="wizardError" hidden></p>
+            <div class="wizard-actions"><button type="button" class="button button-outline" id="wizardBack">← Назад</button><button type="button" class="button button-lime" id="wizardNext">Продолжить →</button></div>
+          </div>
+          <aside class="wizard-summary" aria-label="Формирующаяся заявка">
+            <div class="wizard-summary-head"><span class="eyebrow">ВАША ЗАЯВКА</span><span class="wizard-live-dot">Обновляется</span></div>
+            <h3 id="wizardSummaryTitle">Новый заказ</h3>
+            <div id="wizardSummaryCurrent" class="wizard-summary-details"></div>
+            <div class="wizard-summary-items"><div class="wizard-summary-items-top"><strong>Добавленные товары</strong><span id="wizardItemsCount">0</span></div><div id="wizardItems"></div></div>
+            <button type="button" class="wizard-add-another" id="wizardAddAnother">+ Добавить ещё товар</button>
+            <p class="wizard-summary-note">Стоимость и сроки рассчитает менеджер после уточнения деталей.</p>
+            <div class="wizard-contact"><label for="wizardName">Ваше имя <span>необязательно</span></label><input id="wizardName" type="text" autocomplete="name" maxlength="80" placeholder="Как к вам обращаться"><label for="wizardPhone">Телефон <span>необязательно</span></label><input id="wizardPhone" type="tel" autocomplete="tel" maxlength="30" placeholder="Для обратной связи"></div>
+            <button type="button" class="button button-lime wizard-send" id="wizardSend">Скопировать заявку и открыть MAX ↗</button>
+            <p id="wizardSendStatus" class="wizard-send-status" role="status" aria-live="polite">Сообщение скопируется; в чате MAX его нужно будет вставить вручную.</p>
           </aside>
         </div>
-        <p class="quote-disclaimer">Тестовая форма заявки: автоматические цены пока не подключены. Окончательную стоимость подтверждает менеджер.</p>
       </div>
     </section>
 
