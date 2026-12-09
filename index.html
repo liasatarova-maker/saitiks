@@ -70,27 +70,47 @@
 
     <section id="calculator" class="section wizard-section" aria-labelledby="wizardTitle">
       <div class="container">
-        <p class="eyebrow">03 / ОФОРМИТЬ ЗАЯВКУ</p>
-        <h2 id="wizardTitle">Расскажите, что хотите изготовить.</h2>
-        <p class="wizard-lead">Ответьте на несколько простых вопросов — и мы подготовим заявку для менеджера. Никаких сложных расчётов.</p>
+        <p class="eyebrow">03 / ЗАЯВКА НА ПЕЧАТЬ</p>
+        <h2 id="wizardTitle">Настройте свой заказ.</h2>
+        <p class="wizard-lead">Выберите изделие и ответьте на несколько вопросов. Менеджер рассчитает стоимость и согласует сроки.</p>
         <div class="wizard-layout">
           <div class="wizard-main">
-            <div class="wizard-topline"><span id="wizardStepCount">ШАГ 1 ИЗ 6</span><span id="wizardProgressLabel">Выбор продукции</span></div>
-            <div class="wizard-progress" role="progressbar" aria-label="Прогресс заявки" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1" id="wizardProgress"><span id="wizardProgressFill"></span></div>
+            <div class="wizard-steps" id="wizardSteps" aria-label="Этапы оформления заявки">
+              <button type="button" class="wizard-step is-current" data-step="0"><span class="wizard-step-line"></span><span>01&nbsp; Товар</span></button>
+              <button type="button" class="wizard-step" data-step="1"><span class="wizard-step-line"></span><span>02&nbsp; Параметры</span></button>
+              <button type="button" class="wizard-step" data-step="2"><span class="wizard-step-line"></span><span>03&nbsp; Уточнения</span></button>
+              <button type="button" class="wizard-step" data-step="3"><span class="wizard-step-line"></span><span>04&nbsp; Заявка</span></button>
+            </div>
+            <div class="wizard-divider"></div>
+            <div class="wizard-heading"><p id="wizardStepCount">ШАГ 1 ИЗ 4</p><h3 id="wizardQuestionTitle">Что будем печатать?</h3><p id="wizardQuestionSubtitle">Выберите категорию и изделие.</p></div>
             <div id="wizardQuestion" class="wizard-question" aria-live="polite"></div>
             <p class="wizard-error" role="alert" id="wizardError" hidden></p>
-            <div class="wizard-actions"><button type="button" class="button button-outline" id="wizardBack">← Назад</button><button type="button" class="button button-lime" id="wizardNext">Продолжить →</button></div>
+            <div class="wizard-actions">
+              <button type="button" class="wizard-back" id="wizardBack">← Назад</button>
+              <span id="wizardSelectionHint">Выбран 1 товар</span>
+              <button type="button" class="button button-lime" id="wizardNext">Далее: параметры →</button>
+            </div>
           </div>
           <aside class="wizard-summary" aria-label="Формирующаяся заявка">
-            <div class="wizard-summary-head"><span class="eyebrow">ВАША ЗАЯВКА</span><span class="wizard-live-dot">Обновляется</span></div>
-            <h3 id="wizardSummaryTitle">Новый заказ</h3>
-            <div id="wizardSummaryCurrent" class="wizard-summary-details"></div>
-            <div class="wizard-summary-items"><div class="wizard-summary-items-top"><strong>Добавленные товары</strong><span id="wizardItemsCount">0</span></div><div id="wizardItems"></div></div>
-            <button type="button" class="wizard-add-another" id="wizardAddAnother">+ Добавить ещё товар</button>
-            <p class="wizard-summary-note">Стоимость и сроки рассчитает менеджер после уточнения деталей.</p>
-            <div class="wizard-contact"><label for="wizardName">Ваше имя <span>необязательно</span></label><input id="wizardName" type="text" autocomplete="name" maxlength="80" placeholder="Как к вам обращаться"><label for="wizardPhone">Телефон <span>необязательно</span></label><input id="wizardPhone" type="tel" autocomplete="tel" maxlength="30" placeholder="Для обратной связи"></div>
-            <button type="button" class="button button-lime wizard-send" id="wizardSend">Скопировать заявку и открыть MAX ↗</button>
-            <p id="wizardSendStatus" class="wizard-send-status" role="status" aria-live="polite">Сообщение скопируется; в чате MAX его нужно будет вставить вручную.</p>
+            <div class="wizard-summary-top">
+              <span class="wizard-summary-badge">ВАШ ЗАКАЗ</span>
+              <h3 id="wizardSummaryTitle">Баннер</h3>
+              <p id="wizardSummaryCategory">Широкоформатная печать</p>
+              <div class="wizard-summary-divider"></div>
+              <div class="wizard-summary-pair"><span>Размер и тираж</span><strong id="wizardSummaryDimensions">Укажете на следующем шаге</strong></div>
+              <div class="wizard-summary-pair"><span>Дополнительно</span><strong id="wizardSummaryExtra">Уточним после выбора размера</strong></div>
+              <div id="wizardSummaryCurrent" class="wizard-summary-details" hidden></div>
+            </div>
+            <div class="wizard-summary-bottom">
+              <div class="wizard-price-info"><strong>Стоимость уточнит менеджер</strong><p>После отправки заявки в MAX менеджер рассчитает заказ по вашим параметрам.</p></div>
+              <div class="wizard-summary-items" id="wizardCart" hidden>
+                <div class="wizard-summary-items-top"><strong>Товары в заявке</strong><span id="wizardItemsCount">0</span></div>
+                <div id="wizardItems"></div>
+              </div>
+              <button type="button" class="wizard-add-another" id="wizardAddAnother">+ Добавить ещё товар</button>
+              <button type="button" class="button button-lime wizard-send" id="wizardSend">Скопировать заявку и открыть MAX ↗</button>
+              <p id="wizardSendStatus" class="wizard-send-status" role="status" aria-live="polite">Заявка будет скопирована для отправки в MAX.</p>
+            </div>
           </aside>
         </div>
       </div>
