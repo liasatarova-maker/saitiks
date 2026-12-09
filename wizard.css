@@ -90,3 +90,29 @@
 .wizard-product-name{font-size:13px;font-weight:600;line-height:1.2;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .wizard-product-description{font-size:10px;font-weight:400;line-height:1.2;color:#64645c;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:620px){.wizard-products{grid-auto-rows:54px}.wizard-product-option{height:54px;min-height:0;max-height:54px}.wizard-product-name{font-size:13px}}
+
+/* Compact dimension/quantity controls on the parameters step. */
+.wizard-size-layout{display:flex;flex-direction:column;align-items:flex-start;gap:15px}
+.wizard-format-field{width:min(100%,300px)}
+.wizard-dimensions{display:grid;grid-template-columns:112px 112px max-content;gap:12px;align-items:end;max-width:100%}
+.wizard-dimensions>.wizard-field{min-width:0}
+.wizard-dimensions input{height:39px;min-height:39px;padding:8px 10px}
+.wizard-unit-field{width:max-content;max-width:100%}
+.wizard-unit-buttons{display:flex;flex-wrap:nowrap;gap:5px}
+.wizard-unit-button{min-width:43px;min-height:39px;padding:7px 9px}
+.wizard-quantity-line{display:flex;flex-direction:column;gap:7px}
+.wizard-quantity-control{display:flex;align-items:stretch;width:154px;height:39px;border:1px solid #dbdbd3;border-radius:6px;overflow:hidden;background:#fff}
+.wizard-quantity-control button{width:37px;flex:none;border:0;background:#f7f7f2;color:#1e1e1e;font:500 19px/1 Inter,Arial,sans-serif;cursor:pointer}
+.wizard-quantity-control button:hover{background:#f4f6d9}
+.wizard-quantity-control input{width:80px;flex:1;min-width:0;min-height:0;height:100%;padding:5px 3px;border:0;border-left:1px solid #dbdbd3;border-right:1px solid #dbdbd3;border-radius:0;text-align:center;appearance:textfield;-moz-appearance:textfield}
+.wizard-quantity-control input::-webkit-inner-spin-button,.wizard-quantity-control input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.wizard-quantity-control:focus-within{border-color:#a5ae27;box-shadow:0 0 0 3px #c9d30025}
+.wizard-quantity-control input:focus{box-shadow:none;border-color:#dbdbd3}
+.wizard-unknown-size{margin:0}
+.wizard-size-layout>.wizard-help{margin:0}
+@media(max-width:620px){
+ .wizard-dimensions{grid-template-columns:minmax(0,104px) minmax(0,104px);gap:10px}
+ .wizard-unit-field{grid-column:1/-1}
+ .wizard-quantity-control{width:148px}
+ .wizard-quantity-control input{font-size:16px}
+}

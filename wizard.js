@@ -24,7 +24,20 @@
 }
   function sizeHtml(){
   const print=groups[1].items.includes(draft.product);
-  return `<div class="wizard-fields">${print?`<label class="wizard-field full">Готовый формат (необязательно)<select id="wizFormat"><option value="">Свой размер или пока не знаю</option>${Object.keys(formats).map(x=>`<option ${draft.format===x?'selected':''}>${x}</option>`).join('')}</select></label>`:''}<label class="wizard-field">Ширина<input id="wizWidth" type="number" min="0" step="any" inputmode="decimal" placeholder="Например, 200" value="${escapeHtml(draft.width)}" ${draft.unknownSize?'disabled':''}></label><label class="wizard-field">Высота<input id="wizHeight" type="number" min="0" step="any" inputmode="decimal" placeholder="Например, 150" value="${escapeHtml(draft.height)}" ${draft.unknownSize?'disabled':''}></label><div class="wizard-field"><span>Единицы измерения</span><div class="wizard-unit-buttons">${['мм','см','м'].map(unit=>`<button type="button" class="wizard-unit-button" data-unit="${unit}" aria-pressed="${draft.unit===unit}">${unit}</button>`).join('')}</div></div><label class="wizard-field">Количество, шт.<input id="wizQty" type="number" min="1" step="1" inputmode="numeric" value="${escapeHtml(draft.qty)}"></label></div><label class="wizard-check"><input type="checkbox" id="wizUnknownSize" ${draft.unknownSize?'checked':''}> Пока не знаю размеры</label><p class="wizard-help">Точные размеры можно будет уточнить с менеджером.</p>`;
+  return `<div class="wizard-size-layout">
+    ${print?`<label class="wizard-field wizard-format-field">Готовый формат (необязательно)<select id="wizFormat"><option value="">Свой размер или пока не знаю</option>${Object.keys(formats).map(x=>`<option ${draft.format===x?'selected':''}>${x}</option>`).join('')}</select></label>`:''}
+    <div class="wizard-dimensions">
+      <label class="wizard-field">Ширина<input id="wizWidth" type="number" min="0" step="any" inputmode="decimal" placeholder="200" value="${escapeHtml(draft.width)}" ${draft.unknownSize?'disabled':''}></label>
+      <label class="wizard-field">Высота<input id="wizHeight" type="number" min="0" step="any" inputmode="decimal" placeholder="150" value="${escapeHtml(draft.height)}" ${draft.unknownSize?'disabled':''}></label>
+      <div class="wizard-field wizard-unit-field"><span>Ед. измерения</span><div class="wizard-unit-buttons" role="group" aria-label="Единицы измерения">${['мм','см','м'].map(unit=>`<button type="button" class="wizard-unit-button" data-unit="${unit}" aria-pressed="${draft.unit===unit}">${unit}</button>`).join('')}</div></div>
+    </div>
+    <div class="wizard-quantity-line">
+      <label class="wizard-field" for="wizQty">Количество, шт.</label>
+      <div class="wizard-quantity-control"><button type="button" data-qty-step="-1" aria-label="Уменьшить количество">−</button><input id="wizQty" aria-label="Количество, шт." type="number" min="1" step="1" inputmode="numeric" value="${escapeHtml(draft.qty)}"><button type="button" data-qty-step="1" aria-label="Увеличить количество">+</button></div>
+    </div>
+    <label class="wizard-check wizard-unknown-size"><input type="checkbox" id="wizUnknownSize" ${draft.unknownSize?'checked':''}> Пока не знаю размеры</label>
+    <p class="wizard-help">Точные размеры можно будет уточнить с менеджером.</p>
+  </div>`;
 }
   function optionSet(name,options,value){return `<div class="wizard-options">${options.map(x=>`<label class="wizard-option"><input type="radio" name="${name}" value="${escapeHtml(x)}" ${value===x?'checked':''}><span>${escapeHtml(x)}</span></label>`).join('')}</div>`;}
   function workHtml(){return `<div class="wizard-work-options">${['Нужны замеры','Нужен монтаж','Нужен демонтаж','Нужна консультация'].map(x=>`<label class="wizard-check"><input type="checkbox" data-work="${escapeHtml(x)}" ${draft.work.includes(x)?'checked':''}><span>${escapeHtml(x)}</span></label>`).join('')}</div><p class="wizard-help">Необязательно выбирать: стоимость и возможность выезда менеджер уточнит отдельно.</p>`;}
@@ -138,6 +151,8 @@
     if(productButton){const prev=applicable();draft.product=productButton.dataset.product;if(prev!==applicable()){draft.location='';draft.work=[];}render();return;}
     const unitButton=e.target.closest('[data-unit]');
     if(unitButton){draft.unit=unitButton.dataset.unit;render();return;}
+    const qtyButton=e.target.closest('[data-qty-step]');
+    if(qtyButton){const delta=Number(qtyButton.dataset.qtyStep);const previous=Number(draft.qty);draft.qty=String(Math.max(1,(Number.isInteger(previous)&&previous>0?previous:1)+delta));const input=$('wizQty');if(input)input.value=draft.qty;updateSummary();return;}
     if(e.target.closest('#wizardSaveProduct')){saveCurrent();}
   });
   $('wizardQuestion').addEventListener('input',e=>updateFields(e.target));
