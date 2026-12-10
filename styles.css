@@ -312,3 +312,7 @@ font-size:13px;min-height:47px;padding:12px 14px}
 *,*::before,*::after{
 scroll-behavior:auto!important;transition:none!important}
 }
+
+/* Services CTA from updated LuxPrint copy mockup. */
+.services-cta{display:flex;justify-content:flex-end;margin-top:24px}
+@media(max-width:620px){.services-cta{justify-content:stretch}.services-cta .button{width:100%;white-space:normal;text-align:center}}
