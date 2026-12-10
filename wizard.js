@@ -4,10 +4,9 @@
   const $=id=>document.getElementById(id);
   if(!$('wizardQuestion'))return;
   const MAX_URL='https://max.ru/u/f9LHodD0cOITuZbrLEgN24Esqcabh3P4DewX4a-rtk819z3TTEFjMK3a4NU';
-  const groups=[{"name":"Широкоформатная печать","items":["Баннерная ткань","Самоклеящаяся плёнка","Сатиновая бумага","Другое"]},{"name":"Полиграфия","items":["Визитки","Листовки","Буклеты","Открытки","Наклейки","Другая полиграфия"]},{"name":"Дизайн","items":["Дизайн макета","Фирменный стиль"]},{"name":"Плоттерная резка","items":["Резка по виниловой плёнке","Резка по металлизированной плёнке"]},{"name":"Буквы и конструкции","items":["Буквы из твёрдого материала","Формы из твёрдого материала","Объёмные буквы","Световые буквы"]},{"name":"Холсты","items":["Холст на подрамнике","Холст без подрамника"]},{"name":"DTF-печать","items":["DTF-печать на ткани"]},{"name":"Сувенирная продукция","items":["Сувенирная продукция","Нужна консультация","Другое изделие"]}];
-  const placesEligible=new Set(["Баннерная ткань","Самоклеящаяся плёнка","Другое","Буквы из твёрдого материала","Формы из твёрдого материала","Объёмные буквы","Световые буквы"]);
-  const formats={'А6':['105','148'],'А5':['148','210'],'А4':['210','297'],'А3':['297','420'],'90 × 50':['90','50']};
-  const empty=()=>({product:'Баннерная ткань',width:'',height:'',unit:'см',format:'',qty:'1',unknownSize:false,location:'',work:[],design:'',notes:''});
+  const groups=[{"name":"Широкоформатная печать","items":["Баннер","Самоклеящаяся плёнка","Сатиновая бумага","Ролл-ап","Другое"]},{"name":"Полиграфия","items":["Изделия из плотной бумаги","Другое"]},{"name":"Дизайн","items":["Дизайн макета","Фирменный стиль"]},{"name":"Плоттерная резка","items":["Резка по виниловой плёнке","Резка по металлизированной плёнке"]},{"name":"Буквы и конструкции","items":["Буквы из твёрдого материала","Формы из твёрдого материала","Объёмные буквы","Световые буквы","Лайтбокс","Световые вывески"]},{"name":"Холсты","items":["Холст на подрамнике","Холст без подрамника"]},{"name":"DTF-печать","items":["DTF-печать на ткани"]}];
+  const placesEligible=new Set(["Баннер","Самоклеящаяся плёнка","Ролл-ап","Другое","Буквы из твёрдого материала","Формы из твёрдого материала","Объёмные буквы","Световые буквы","Лайтбокс","Световые вывески"]);
+  const empty=()=>({product:'Баннер',width:'',height:'',unit:'см',qty:'1',unknownSize:false,location:'',work:[],design:'',notes:''});
   let draft=empty(),cart=[],step=0,chosenGroup=0,contactName='',contactPhone='';
   const labels={product:'Продукция',size:'Размер',qty:'Тираж',location:'Размещение',work:'Дополнительные работы',design:'Дизайн',notes:'Комментарий'};
   const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -18,14 +17,12 @@
   function productHtml(){
   const categoryButtons=groups.map((g,i)=>`<button type="button" class="wizard-category-button" data-group="${i}" aria-pressed="${chosenGroup===i}">${escapeHtml(g.name)}</button>`).join('');
   const items=groups[chosenGroup].items;
-  const productDescriptions={'Буквы из твёрдого материала':'Акрил, ПВХ, полистирол, ХДФ','Формы из твёрдого материала':'Акрил, ПВХ, полистирол, ХДФ'};
-  const productButtons=items.map(item=>`<button type="button" class="wizard-product-option" data-product="${escapeHtml(item)}" aria-pressed="${draft.product===item}"><span class="wizard-product-mark" aria-hidden="true">${draft.product===item?'●':'○'}</span><span class="wizard-product-text"><span class="wizard-product-name">${escapeHtml(item)}</span>${productDescriptions[item]?`<small class="wizard-product-description">${escapeHtml(productDescriptions[item])}</small>`:''}</span></button>`).join('');
+  const productDescriptions={'Буквы из твёрдого материала':'Акрил, ПВХ, полистирол, ХДФ','Формы из твёрдого материала':'Акрил, ПВХ, полистирол, ХДФ','Изделия из плотной бумаги':'130 или 270 г/м²'};
+  const productButtons=items.map(item=>`<button type="button" class="wizard-product-option ${item==='Резка по металлизированной плёнке'?'wizard-product-option-wide':''}" data-product="${escapeHtml(item)}" aria-pressed="${draft.product===item}"><span class="wizard-product-mark" aria-hidden="true">${draft.product===item?'●':'○'}</span><span class="wizard-product-text"><span class="wizard-product-name">${escapeHtml(item)}</span>${productDescriptions[item]?`<small class="wizard-product-description">${escapeHtml(productDescriptions[item])}</small>`:''}</span></button>`).join('');
   return `<div class="wizard-category-area"><span class="wizard-field-title">Категория</span><div class="wizard-category-buttons">${categoryButtons}</div></div><div class="wizard-product-area"><span class="wizard-field-title">Изделие</span><div class="wizard-products">${productButtons}</div></div>`;
 }
   function sizeHtml(){
-  const print=groups[1].items.includes(draft.product);
   return `<div class="wizard-size-layout">
-    ${print?`<label class="wizard-field wizard-format-field">Готовый формат (необязательно)<select id="wizFormat"><option value="">Свой размер или пока не знаю</option>${Object.keys(formats).map(x=>`<option ${draft.format===x?'selected':''}>${x}</option>`).join('')}</select></label>`:''}
     <div class="wizard-dimensions">
       <label class="wizard-field">Ширина<input id="wizWidth" type="number" min="0" step="any" inputmode="decimal" placeholder="200" value="${escapeHtml(draft.width)}" ${draft.unknownSize?'disabled':''}></label>
       <label class="wizard-field">Высота<input id="wizHeight" type="number" min="0" step="any" inputmode="decimal" placeholder="150" value="${escapeHtml(draft.height)}" ${draft.unknownSize?'disabled':''}></label>
@@ -103,7 +100,6 @@
   if(id==='wizardName')contactName=target.value;
   if(id==='wizardPhone')contactPhone=target.value;
   if(id==='wizUnknownSize'){draft.unknownSize=target.checked;render();return;}
-  if(id==='wizFormat'){draft.format=target.value;if(formats[draft.format]){[draft.width,draft.height]=formats[draft.format];draft.unit='мм';draft.unknownSize=false;}render();return;}
   if(target.name==='wizLocation')draft.location=target.value;
   if(target.name==='wizDesign')draft.design=target.value;
   if(target.dataset.work){

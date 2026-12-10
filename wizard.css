@@ -116,3 +116,8 @@
  .wizard-quantity-control{width:148px}
  .wizard-quantity-control input{font-size:16px}
 }
+
+/* Keep the long metallized-film product name on a single line without distorting other product cards. */
+.wizard-product-option-wide{grid-column:span 2}
+.wizard-product-option-wide .wizard-product-name{white-space:nowrap;display:block;overflow:visible;font-size:12px;letter-spacing:-.02em}
+@media(max-width:620px){.wizard-product-option-wide{grid-column:auto}.wizard-product-option-wide .wizard-product-name{font-size:12px;white-space:nowrap}}
