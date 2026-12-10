@@ -10,7 +10,7 @@
   let draft=empty(),cart=[],step=0,chosenGroup=0,contactName='',contactPhone='';
   const labels={product:'Продукция',size:'Размер',qty:'Тираж',location:'Размещение',work:'Дополнительные работы',design:'Дизайн',notes:'Комментарий'};
   const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const applicable=()=>placesEligible.has(draft.product);
+  const applicable=()=>placesEligible.has(draft.product)&&(draft.product!=='Другое'||chosenGroup===0);
   const steps=()=>['product','size','clarify','notes'];
   const currentStep=()=>steps()[Math.min(step,steps().length-1)];
   const titles={product:['Что будем печатать?','Выберите категорию и изделие.'],size:['Какие размеры и сколько штук?','Укажите параметры — или отметьте, что пока не знаете размеры.'],clarify:['Уточним детали заказа.','Немного информации, чтобы менеджер предложил подходящее решение.'],notes:['Осталось совсем немного.','Добавьте пожелания и контакты для связи.']};
@@ -48,7 +48,7 @@
   function currentSize(d){if(d.unknownSize)return 'Размеры уточним';if(d.width&&d.height)return `${d.width} × ${d.height} ${d.unit}`;if(d.width||d.height)return `Предварительно: ${d.width||'—'} × ${d.height||'—'} ${d.unit}`;return 'Не указаны';}
 
   function updateSummary(){
-  const group=groups.find(g=>g.items.includes(draft.product));
+  const group=groups[chosenGroup];
   $('wizardSummaryTitle').textContent=draft.product||'Новый заказ';
   $('wizardSummaryCategory').textContent=group?.name||'Выберите категорию';
   const size=currentSize(draft);
@@ -116,19 +116,19 @@
   function saveCurrent(){
   if(!draft.product){error('Выберите изделие перед сохранением.');return false;}
   if(!validate('size'))return false;
-  cart.push(structuredClone(draft));draft=empty();chosenGroup=0;step=0;render();
+  cart.push({...structuredClone(draft),groupIndex:chosenGroup});draft=empty();chosenGroup=0;step=0;render();
   $('wizardSendStatus').textContent='Товар добавлен. Можно заполнить следующий или отправить заявку в MAX.';
   return true;
 }
   function orderText(){
-  const data=cart.slice();if(draft.product&&(step>0||!cart.length))data.push({...draft});
+  const data=cart.slice();if(draft.product&&(step>0||!cart.length))data.push({...draft,groupIndex:chosenGroup});
   if(!data.length)return '';
   const lines=['Здравствуйте! Хочу оставить заявку в ЛюксПринт.',''];
   data.forEach((d,i)=>{
     lines.push(`Товар ${i+1}: ${d.product}`);
     lines.push(`Размер: ${currentSize(d)}`);
     lines.push(`Количество: ${d.qty||'уточняется'} шт.`);
-    if(placesEligible.has(d.product)){
+    if(placesEligible.has(d.product)&&(d.product!=='Другое'||d.groupIndex===0)){
       lines.push(`Размещение: ${d.location||'не указано'}`);
       lines.push(`Дополнительные работы: ${d.work.join(', ')||'не указаны'}`);
     }
@@ -158,7 +158,7 @@
   $('wizardSteps').addEventListener('click',e=>{const target=e.target.closest('[data-step]');if(!target)return;const next=Number(target.dataset.step);if(next>=0&&next<=step){step=next;render();}});
   $('wizardNext').addEventListener('click',()=>{if(!validate(currentStep()))return;if(step<steps().length-1){step++;render();}else saveCurrent();});
   $('wizardAddAnother').addEventListener('click',()=>{if(draft.product){const confirmed=window.confirm('Начать новый товар? Незавершённые ответы текущего товара будут очищены.');if(!confirmed)return;}draft=empty();chosenGroup=0;step=0;render();$('wizardQuestion').scrollIntoView({behavior:'smooth',block:'center'});});
-  $('wizardItems').addEventListener('click',e=>{const btn=e.target.closest('[data-action]');if(!btn)return;const index=Number(btn.dataset.index);if(!Number.isInteger(index)||index<0||index>=cart.length)return;if(btn.dataset.action==='remove'){cart.splice(index,1);updateSummary();return;}if(btn.dataset.action==='edit'){if(draft.product&&!window.confirm('Открыть добавленный товар? Незавершённые ответы будут заменены.'))return;draft=cart.splice(index,1)[0];chosenGroup=Math.max(0,groups.findIndex(g=>g.items.includes(draft.product)));step=0;render();$('wizardQuestion').scrollIntoView({behavior:'smooth',block:'center'});}});
+  $('wizardItems').addEventListener('click',e=>{const btn=e.target.closest('[data-action]');if(!btn)return;const index=Number(btn.dataset.index);if(!Number.isInteger(index)||index<0||index>=cart.length)return;if(btn.dataset.action==='remove'){cart.splice(index,1);updateSummary();return;}if(btn.dataset.action==='edit'){if(draft.product&&!window.confirm('Открыть добавленный товар? Незавершённые ответы будут заменены.'))return;draft=cart.splice(index,1)[0];chosenGroup=Number.isInteger(draft.groupIndex)?draft.groupIndex:Math.max(0,groups.findIndex(g=>g.items.includes(draft.product)));step=0;render();$('wizardQuestion').scrollIntoView({behavior:'smooth',block:'center'});}});
   $('wizardSend').addEventListener('click',async()=>{if(!cart.length&&!draft.product){$('wizardSendStatus').textContent='Сначала выберите хотя бы одно изделие.';return;}if(draft.product&&!validate('size')){ $('wizardSendStatus').textContent='Проверьте размеры и тираж.';return;}
     const message=orderText();let ok=false;try{await navigator.clipboard.writeText(message);ok=true;}catch{}if(!ok){window.prompt('Скопируйте заявку и вставьте в MAX:',message);$('wizardSendStatus').textContent='Скопируйте текст из окна и вставьте в MAX.';}else $('wizardSendStatus').textContent='Заявка скопирована! Вставьте сообщение в открывшийся чат MAX.';
     window.open(MAX_URL,'_blank','noopener,noreferrer');
